@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Obinna's assignment</title>
+    <style>
+        /* Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Layout: top bar 5vh, hero 95vh */
+        .top-bar {
+            height: 5vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            background: #ffffff;
+            /* change as needed */
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+        }
+
+        .top-bar .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-bar nav a {
+            margin-left: 16px;
+            color: #1b3b3b;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .hero {
+            height: 95vh;
+            /* background image - replace url(...) with your image path */
+            background-image: url(Images/IMG_9702.JPG);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Georgia", serif;
+        }
+
+        /* dark overlay for better text contrast */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+        }
+
+        /* content container sits above overlay */
+        .hero .content {
+            position: relative;
+            max-width: 1100px;
+            padding: 30px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero .intro {
+            font-size: 28px;
+            font-style: italic;
+            opacity: 0.95;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .hero .name {
+            text-decoration: underline;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .hero .main {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-weight: 800;
+            font-size: clamp(36px, 7vw, 84px);
+            /* responsive large headline */
+            letter-spacing: -1px;
+            margin-top: 6px;
+            line-height: 1.02;
+        }
+
+        .hero .accent {
+            font-style: italic;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.8);
+            margin: 0 6px;
+            font-weight: 700;
+        }
+
+        /* small responsiveness tweaks */
+        @media (max-width: 700px) {
+            .top-bar {
+                padding: 0 12px;
+                font-size: 12px;
+            }
+
+            .hero .intro {
+                font-size: 18px;
+            }
+
+            .hero .main {
+                font-size: clamp(28px, 9vw, 48px);
+            }
+
+            .hero .content {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- top (5vh) -->
+    <header class="top-bar" role="banner">
+        <div class="brand">
+            <!-- small logo / text -->
+            <img src="Images/Image_fx (50).jpg" alt="Logo" style="height:28px; width:auto; display:block;">
+            
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Project</a>
+            <a href="#">Resume</a>
+        </nav>
+    </header>
+
+    <!-- hero (95vh) -->
+    <main class="hero" role="main">
+        <div class="content">
+            <div class="intro">Hi, my name is <span class="name">John Wick</span></div>
+            <div class="main">
+                I bring <span class="accent">Value</span> to the table.
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
